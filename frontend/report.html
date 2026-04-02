@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Medical Report Simplifier — AI Health DSS</title>
+    <meta name="description"
+        content="Upload a medical report or paste text. AI simplifies complex medical language and highlights abnormal values." />
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="header-inner">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">🏥</div>
+                AI Health DSS
+            </a>
+            <nav class="nav">
+                <a href="symptom.html">Symptom Predictor</a>
+                <a href="risk.html">Risk Calculator</a>
+                <a href="prescription.html">Prescription Checker</a>
+                <a href="report.html" class="active">Report Simplifier</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main">
+        <a href="index.html" class="back-btn">← Back to Dashboard</a>
+
+        <div class="section-heading">
+            <span style="font-size:1.75rem">📋</span>
+            <div>
+                <h2>Medical Report Simplifier</h2>
+                <p class="text-muted text-sm">Upload a report or paste text to get a plain-language summary</p>
+            </div>
+        </div>
+
+        <!-- Tab switcher -->
+        <div style="display:flex;gap:0.5rem;margin-bottom:1.25rem;">
+            <button class="btn btn-primary btn-sm" id="tabFile" onclick="switchTab('file')">📁 Upload File</button>
+            <button class="btn btn-secondary btn-sm" id="tabText" onclick="switchTab('text')">✏️ Paste Text</button>
+        </div>
+
+        <!-- File upload -->
+        <div class="form-card" id="filePanel">
+            <div class="upload-zone" id="uploadZone">
+                <input type="file" id="fileInput" accept=".pdf,.png,.jpg,.jpeg,.tiff,.bmp"
+                    onchange="handleFile(this)" />
+                <div class="upload-icon">📂</div>
+                <h3>Drop your medical report here</h3>
+                <p>Supports PDF, PNG, JPG, TIFF · Max 16 MB</p>
+                <p class="text-muted text-sm mt-1">Requires Tesseract OCR (for images) and pdfplumber (for PDF) to be
+                    installed</p>
+            </div>
+            <div id="fileStatus" class="hidden mt-2"></div>
+            <button class="btn btn-primary mt-2" id="uploadBtn" onclick="submitFile()" disabled>
+                <span id="uploadIcon">📋</span>
+                <span id="uploadText">Simplify Report</span>
+                <div class="spinner hidden" id="uploadSpinner"></div>
+            </button>
+        </div>
+
+        <!-- Text paste -->
+        <div class="form-card hidden" id="textPanel">
+            <div class="form-group">
+                <label for="reportText">Paste Medical Report Text</label>
+                <textarea id="reportText" rows="8" placeholder="Paste your lab results, doctor's notes, or any medical text here...
+
+Example:
+Patient hemoglobin 8.2 g/dL. WBC count 11500 /µL. Platelet count 95000 /µL.
+Glucose fasting 185 mg/dL. Creatinine 1.8 mg/dL. Bilirubin total 2.1 mg/dL.
+Impression: Microcytic anemia with thrombocytopenia. Possible hepatic involvement."></textarea>
+            </div>
+            <div style="display:flex;gap:0.75rem;align-items:center;">
+                <button class="btn btn-primary" id="textBtn" onclick="submitText()">
+                    <span id="textIcon">📋</span>
+                    <span id="textBtnText">Simplify Text</span>
+                    <div class="spinner hidden" id="textSpinner"></div>
+                </button>
+                <button class="btn btn-secondary"
+                    onclick="document.getElementById('reportText').value=''">Clear</button>
+            </div>
+        </div>
+
+        <div id="errorBox" class="hidden"></div>
+        <div id="resultSection" class="hidden result-section"></div>
+    </main>
+
+    <script src="js/report.js"></script>
+</body>
+
+</html>

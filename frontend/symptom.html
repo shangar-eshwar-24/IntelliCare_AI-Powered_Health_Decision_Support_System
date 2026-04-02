@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Symptom Predictor — AI Health DSS</title>
+    <meta name="description"
+        content="Enter your symptoms to get AI-powered disease predictions with probability and precautions." />
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="header-inner">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">🏥</div>
+                AI Health DSS
+            </a>
+            <nav class="nav">
+                <a href="symptom.html" class="active">Symptom Predictor</a>
+                <a href="risk.html">Risk Calculator</a>
+                <a href="prescription.html">Prescription Checker</a>
+                <a href="report.html">Report Simplifier</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main">
+        <a href="index.html" class="back-btn">← Back to Dashboard</a>
+
+        <div class="section-heading">
+            <span style="font-size:1.75rem">🔬</span>
+            <div>
+                <h2>Symptom-Based Disease Predictor</h2>
+                <p class="text-muted text-sm">Select your symptoms to get AI-powered disease predictions</p>
+            </div>
+        </div>
+
+        <div class="form-card">
+            <div class="form-group">
+                <label>Search & Select Symptoms</label>
+                <input type="text" id="symptomSearch" class="chip-search" placeholder="Type to filter symptoms..."
+                    oninput="filterChips(this.value)" />
+            </div>
+
+            <div class="form-group">
+                <label>Available Symptoms <span id="chipCount" class="text-muted">(click to select)</span></label>
+                <div class="chips-container" id="chipsContainer">
+                    <!-- chips inserted by JS -->
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Selected Symptoms <span id="selectedCount" class="text-muted">(0 selected)</span></label>
+                <div class="selected-symptoms" id="selectedSymptoms">
+                    <span class="text-muted text-sm" id="noSymptomsHint">No symptoms selected yet. Click chips above to
+                        add.</span>
+                </div>
+            </div>
+
+            <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+                <button class="btn btn-primary" id="predictBtn" onclick="predictDisease()" disabled>
+                    <span id="btnIcon">🔬</span>
+                    <span id="btnText">Predict Disease</span>
+                    <div class="spinner hidden" id="spinner"></div>
+                </button>
+                <button class="btn btn-secondary" onclick="clearAll()">Clear All</button>
+            </div>
+        </div>
+
+        <div id="errorBox" class="hidden"></div>
+        <div id="resultSection" class="hidden result-section"></div>
+    </main>
+
+    <script src="js/symptom.js"></script>
+</body>
+
+</html>

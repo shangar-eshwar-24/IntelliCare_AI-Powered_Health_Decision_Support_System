@@ -1,0 +1,32 @@
+drug_a,drug_b,severity,warning
+Warfarin,Aspirin,High,Increased risk of bleeding - avoid concurrent use without medical supervision
+Warfarin,Ibuprofen,High,NSAIDs can increase anticoagulant effect of Warfarin causing serious bleeding
+Warfarin,Naproxen,High,Concurrent use increases bleeding risk significantly
+Aspirin,Ibuprofen,Moderate,Ibuprofen may reduce the cardioprotective effect of Aspirin - take Aspirin 30 min before Ibuprofen
+Aspirin,Naproxen,Moderate,Both NSAIDs together increase risk of GI bleeding and ulcers
+Metformin,Alcohol,Moderate,Alcohol with Metformin increases risk of lactic acidosis - limit alcohol consumption
+Metformin,Ibuprofen,Low,NSAIDs may reduce Metformin effectiveness - monitor blood glucose
+Lisinopril,Potassium,Moderate,ACE inhibitors like Lisinopril can cause dangerous potassium buildup (hyperkalemia)
+Lisinopril,Ibuprofen,Moderate,NSAIDs may reduce antihypertensive effect and increase kidney damage risk
+Atorvastatin,Clarithromycin,High,Antibiotic increases Statin levels causing severe muscle damage (rhabdomyolysis)
+Atorvastatin,Erythromycin,High,Increases Statin blood levels significantly - risk of muscle toxicity
+Atorvastatin,Alcohol,Moderate,Increased risk of liver damage with concurrent alcohol use
+Simvastatin,Amiodarone,High,Amiodarone significantly increases Simvastatin levels - risk of myopathy
+Simvastatin,Clarithromycin,High,Severe risk of muscle damage (rhabdomyolysis) - Contraindicated
+Clopidogrel,Omeprazole,Moderate,Omeprazole reduces Clopidogrel effectiveness increasing blood clot risk
+Clopidogrel,Aspirin,Moderate,Combined antiplatelet therapy increases bleeding risk - used intentionally in some cardiac cases
+Fluoxetine,Tramadol,High,Serotonin syndrome risk - symptoms include agitation and confusion and rapid heart rate
+Fluoxetine,MAOIs,High,Potentially fatal serotonin syndrome - never combine SSRIs with MAOIs
+Sertraline,Tramadol,High,Risk of serotonin syndrome and seizures with this combination
+Sertraline,MAOIs,High,Fatal interaction risk - SSRI and MAOI must never be combined
+Amoxicillin,Warfarin,Moderate,Some antibiotics can increase Warfarin effect increasing bleeding risk
+Ciprofloxacin,Antacids,Low,Antacids reduce Ciprofloxacin absorption - take 2 hours apart
+Ciprofloxacin,Warfarin,High,Significantly increases Warfarin levels - major bleeding risk
+Methotrexate,Ibuprofen,High,NSAIDs reduce Methotrexate excretion causing toxic accumulation
+Methotrexate,Aspirin,High,Aspirin increases Methotrexate toxicity - avoid combination
+Digoxin,Amiodarone,High,Amiodarone doubles Digoxin levels causing cardiac toxicity
+Digoxin,Verapamil,High,Verapamil increases Digoxin levels causing dangerous heart rhythm issues
+Sildenafil,Nitrates,High,Severe blood pressure drop - this combination can be fatal and is absolutely contraindicated
+Sildenafil,Alpha-blockers,Moderate,May cause significant blood pressure drop and fainting
+Levothyroxine,Calcium,Low,Calcium supplements reduce Levothyroxine absorption - take 4 hours apart
+Levothyroxine,Antacids,Low,Antacids impair Levothyroxine absorption - separate by at least 4 hours

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Health Risk Calculator — AI Health DSS</title>
+    <meta name="description" content="Calculate your diabetes and heart disease risk using AI and machine learning." />
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="header-inner">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">🏥</div>
+                AI Health DSS
+            </a>
+            <nav class="nav">
+                <a href="symptom.html">Symptom Predictor</a>
+                <a href="risk.html" class="active">Risk Calculator</a>
+                <a href="prescription.html">Prescription Checker</a>
+                <a href="report.html">Report Simplifier</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main">
+        <a href="index.html" class="back-btn">← Back to Dashboard</a>
+
+        <div class="section-heading">
+            <span style="font-size:1.75rem">❤️</span>
+            <div>
+                <h2>Health Risk Calculator</h2>
+                <p class="text-muted text-sm">Assess your diabetes and heart disease risk using ML predictions</p>
+            </div>
+        </div>
+
+        <div class="form-card">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="age">Age (years)</label>
+                    <input type="number" id="age" min="1" max="120" placeholder="e.g. 45" />
+                </div>
+                <div class="form-group">
+                    <label for="gender">Gender</label>
+                    <select id="gender">
+                        <option value="">Select gender</option>
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="bmi">BMI (kg/m²)</label>
+                    <input type="number" id="bmi" step="0.1" min="10" max="70" placeholder="e.g. 25.5" />
+                    <div class="text-muted text-sm mt-1">Normal: 18.5 – 24.9</div>
+                </div>
+                <div class="form-group">
+                    <label for="bp">Systolic Blood Pressure (mmHg)</label>
+                    <input type="number" id="bp" min="40" max="250" placeholder="e.g. 120" />
+                    <div class="text-muted text-sm mt-1">Normal: 90 – 120 mmHg</div>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="glucose">Fasting Glucose (mg/dL)</label>
+                    <input type="number" id="glucose" min="50" max="500" placeholder="e.g. 100" />
+                    <div class="text-muted text-sm mt-1">Normal: 70 – 100 mg/dL</div>
+                </div>
+                <div style="display:flex;align-items:flex-end;padding-bottom:1.25rem;">
+                    <button class="btn btn-secondary btn-sm" onclick="fillSample()">Fill Sample Data</button>
+                </div>
+            </div>
+
+            <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-top:0.5rem;">
+                <button class="btn btn-primary" id="calcBtn" onclick="calculateRisk()">
+                    <span id="calcIcon">❤️</span>
+                    <span id="calcText">Calculate Risk</span>
+                    <div class="spinner hidden" id="spinner"></div>
+                </button>
+                <button class="btn btn-secondary" onclick="resetForm()">Reset</button>
+            </div>
+        </div>
+
+        <div id="errorBox" class="hidden"></div>
+        <div id="resultSection" class="hidden result-section"></div>
+    </main>
+
+    <script src="js/risk.js"></script>
+</body>
+
+</html>
